@@ -1,1 +1,19 @@
-
+<div id="wrap">
+  <canvas id="c" width="1000" height="800"></canvas>
+  <div id="menu" class="ui">
+    <h1>Chaotic Volleyball</h1>
+    <label>Players:
+      <select id="mode">
+        <option value="2">2 Players (1v1: 1 vs 0)</option>
+        <option value="4">4 Players (2v2: 1,A vs 0,L)</option>
+        <option value="6" selected>6 Players (3v3: 1,A,C vs 0,L,B)</option>
+      </select>
+    </label>
+    <label>Points to Win: <input id="pts" type="number" min="1" value="5"></label>
+    <button id="startBtn">START MATCH</button>
+  </div>
+  <div id="over" class="ui hide">
+    <h2 id="winTxt"></h2>
+    <button id="menuBtn">MAIN MENU</button>
+  </div>
+</div>
