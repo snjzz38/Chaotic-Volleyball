@@ -1,3 +1,5 @@
+// js/config.js
+
 // -- CONSTANTS --
 
 // Canvas dimensiosn, gravity values, and floor pos.
