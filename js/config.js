@@ -33,6 +33,8 @@ const FILES = {
   red3: ["redP3.png"]
 };
 
+// -- SETUP -- 
+
 // Starting positions, teams, keybinds, and assets by player count.
 const CFGS = {
   2: [
