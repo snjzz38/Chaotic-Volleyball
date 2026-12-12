@@ -1,1 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
+@layer base {
+  
+{@apply box-border m-0 p-0 font-['Arial',sans-serif];}
+
+  body {
+    @apply bg-[#1e272e] flex justify-center items-center h-screen overflow-hidden;
+  }
+
+  canvas {
+    @apply w-full h-full block bg-[#87CEEB];
+  }
+
+  h1 {
+    @apply text-white text-[clamp(24px,5vw,50px)];
+  }
+
+  h2 {
+    @apply text-[#ff0] text-[clamp(28px,6vw,60px)];
+  }
+
+  label {
+    @apply text-white text-[clamp(14px,2vw,20px)];
+  }
+
+  input, select, button {
+    @apply text-[clamp(14px,2vw,20px)] py-1.5 px-3.5 border-2 border-[#222] bg-white;
+  }
+
+  input {
+    @apply w-[90px] text-center;
+  }
+}
+
+@layer components {
+  #wrap {
+    @apply relative w-[min(100vw,calc(100vh*1.25))] aspect-[1000/800];
+  }
+
+  .ui {
+    @apply absolute inset-0 flex flex-col items-center justify-center gap-3;
+  }
+
+  #startBtn {
+    @apply bg-[#27ae60] text-white font-bold cursor-pointer;
+  }
+
+  #menuBtn {
+    @apply cursor-pointer;
+  }
+}
+
+@layer utilities {
+  .hide {
+    @apply hidden;
+  }
+}
