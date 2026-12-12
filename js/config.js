@@ -43,13 +43,13 @@ const FILES = {
 
 // Starting positions, teams, keybinds, and assets by player count.
 const CFGS = {
-  // 1v1
+// 1v1
   2: [
     [220, "blue", "1", "blue1"],
     [W - 220, "red", "0", "red1"]
   ],
 
-  //2v2
+//2v2
   4: [
     [160, "blue", "1", "blue1"],
     [300, "blue", "a", "blue2"],
@@ -61,8 +61,8 @@ const CFGS = {
     [100, "blue", "1", "blue1"],
     [220, "blue", "a", "blue2"],
     [340, "blue", "c", "blue3"],
-    [W - 100, "red", "b", "red1"],
+    [W - 100, "red", "0", "red1"],
     [W - 220, "red", "l", "red2"],
-    [W - 340, "red", "0", "red3"]
+    [W - 340, "red", "b", "red3"]
   ]
 };
