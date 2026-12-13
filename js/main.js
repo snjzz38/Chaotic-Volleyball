@@ -122,8 +122,8 @@ let last = 0;
 (function loop(t) {
   if (t - last >= 16) {
     last = t;
-    step();
-    if (state === "PLAYING") draw();
+    if (state === "PLAYING") step();
+    draw();
   }
   requestAnimationFrame(loop);
 })(0);
