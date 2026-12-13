@@ -114,4 +114,95 @@ function step() {
     }
   }
 
- 
+  //5. Sub-stepped ball movement, arena walls, net, arm capsule, and body collisions.
+  ball.vy = Math.max(-16, ball.vy + BALL_G);
+  const sub = 4;
+  for (let s = 0; s < sub; s++) {
+    ball.x += ball.vx / sub;
+    ball.y += ball.vy / sub;
+
+    if (ball.x < BR || ball.x > W - BR) {
+      ball.x = Math.max(BR, Math.min(W - BR, ball.x));
+      ball.vx *= -0.82;
+    }
+    if (ball.y < BR) {
+      ball.y = BR;
+      ball.vy = Math.abs(ball.vy) * 0.7;
+    }
+    if (netHp > 0) hitRect(nl, FLOOR - NH, NW, NH, 0.65);
+
+    for (const p of players) {
+      const py = p.y + PH / 3;
+      const r = (p.ang * Math.PI) / 180;
+      const ux = Math.cos(r);
+      const uy = Math.sin(r);
+      const px = -uy;
+      const pyN = ux;
+      const relX = ball.x - p.x;
+      const relY = ball.y - py;
+      const along = Math.max(0, Math.min(AL, relX * ux + relY * uy));
+      const perp = Math.max(-AW / 2, Math.min(AW / 2, relX * px + relY * pyN));
+      const cpX = p.x + ux * along + px * perp;
+      const cpY = py + uy * along + pyN * perp;
+      const dx = ball.x - cpX;
+      const dy = ball.y - cpY;
+      const dist = Math.hypot(dx, dy);
+
+      if (dist < BR) {
+        const nx = dist > 0.001 ? dx / dist : (p.team === "blue" ? 1 : -1);
+        const ny = dist > 0.001 ? dy / dist : -1;
+        ball.x = cpX + nx * BR;
+        ball.y = cpY + ny * BR;
+
+        const swinging = !!keys[p.key];
+        const power = rage ? 1.65 : 1.0;
+        const dot = ball.vx * nx + ball.vy * ny;
+        if (dot < 0) {
+          const bounce = swinging ? (rage ? 1.45 : 1.0) : (rage ? 1.15 : 0.8);
+          ball.vx -= (1 + bounce) * dot * nx;
+          ball.vy -= (1 + bounce) * dot * ny;
+        }
+
+        if (swinging) {
+          const dirSign = p.team === "blue" ? 1 : -1;
+          ball.vx = Math.max(Math.abs(ball.vx), 7.2 * power) * dirSign + ux * 3.8 * power;
+          ball.vy = Math.min(ball.vy, -9.8 * power) + uy * 2.2;
+        } else {
+          ball.vx += nx * (rage ? 2.4 : 1.1);
+          ball.vy = Math.min(ball.vy, rage ? -6.5 : -4.2);
+        }
+
+        const spd = Math.hypot(ball.vx, ball.vy);
+        const cap = rage ? 24 : 13;
+        if (spd > cap) {
+          ball.vx = (ball.vx / spd) * cap;
+          ball.vy = (ball.vy / spd) * cap;
+        }
+      } else {
+        hitRect(p.x - PW / 2, p.y - PH / 2, PW, PH, rage ? 1.05 : 0.8);
+      }
+    }
+
+    if (ball.y > FLOOR - 5) break;
+  }
+
+  // 6. Award points when ball hits the floor and either end match or start next round.
+  if (ball.y > FLOOR - 5) {
+    const ptsEarned = rage ? 2 : 1;
+    if (ball.x > W / 2) {
+      sr += ptsEarned;
+      loser = "blue";
+    } else {
+      sb += ptsEarned;
+      loser = "red";
+    }
+
+    if (sb >= maxS || sr >= maxS) {
+      state = "OVER";
+      document.getElementById("winTxt").textContent = (sb >= maxS ? "BLUE" : "RED") + " TEAM WINS!";
+      overEl.classList.remove("hide");
+    } else {
+      startRound();
+    }
+  }
+}
