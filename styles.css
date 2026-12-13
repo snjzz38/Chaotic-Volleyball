@@ -3,8 +3,11 @@
 @tailwind utilities;
 
 @layer base {
-  
-{@apply box-border m-0 p-0 font-['Arial',sans-serif];}
+  *,
+  *::before,
+  *::after {
+    @apply box-border m-0 p-0 font-['Arial',sans-serif];
+  }
 
   body {
     @apply bg-[#1e272e] flex justify-center items-center h-screen overflow-hidden;
@@ -26,7 +29,9 @@
     @apply text-white text-[clamp(14px,2vw,20px)];
   }
 
-  input, select, button {
+  input,
+  select,
+  button {
     @apply text-[clamp(14px,2vw,20px)] py-1.5 px-3.5 border-2 border-[#222] bg-white;
   }
 
