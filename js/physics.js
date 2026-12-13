@@ -15,7 +15,7 @@ function hitRect(rx, ry, rw, rh, b) {
     ball.x += nx * (BR - d);
     ball.y += ny * (BR - d);
     const dot = ball.vx * nx + ball.vy * ny;
-    if (dot > 0) {
+    if (dot < 0) {
       ball.vx -= (1 + b) * dot * nx;
       ball.vy -= (1 + b) * dot * ny;
     }
@@ -35,6 +35,7 @@ function step() {
     if (keys[p.key] && p.hold > 0 && p.vy < 0) {
       p.vy -= rage ? 0.74 : 0.58;
       p.vx += p.jDir * (rage ? 0.40 : 0.30);
+      p.hold--;
     } else {
       p.hold = 0;
     }
