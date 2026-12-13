@@ -109,7 +109,7 @@ function step() {
 
   // 4. Alternate jumpdirection arrows at a constant rate. 
   for (const p of players) {
-    if (!p.g && (p.t += 0.85) > 40) {
+    if (p.g && (p.t += 0.85) > 40) {
       p.dir = p.dir === "left" ? "right" : "left";
       p.t = 0;
     }
@@ -190,7 +190,7 @@ function step() {
   // 6. Award points when ball hits the floor and either end match or start next round.
   if (ball.y > FLOOR - 5) {
     const ptsEarned = rage ? 2 : 1;
-    if (ball.x > W / 2) {
+    if (ball.x < W / 2) {
       sr += ptsEarned;
       loser = "blue";
     } else {
