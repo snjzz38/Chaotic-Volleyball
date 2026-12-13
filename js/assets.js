@@ -30,14 +30,14 @@ function processImg(im) {
       for (let x = 0; x < w; x++) {
         const i = (y * w + x) * 4;
         if (
-          a0 >= 240 &&
+          a0 > 240 &&
           Math.abs(d[i] - r0) < 20 &&
           Math.abs(d[i + 1] - g0) < 20 &&
           Math.abs(d[i + 2] - b0) < 20
         ) {
           d[i + 3] = 0;
         }
-        if (d[i] + d[i + 1] + d[i + 2] > 10) {
+        if (d[i + 3] > 10) {
           if (x < minX) minX = x;
           if (x > maxX) maxX = x;
           if (y < minY) minY = y;
