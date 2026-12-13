@@ -35,6 +35,8 @@ canvas {
   align-items: center;
   justify-content: center;
   gap: 12px;
+  color: white;
+  text-align: center;
 }
 
 .hide {
