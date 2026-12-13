@@ -1,4 +1,4 @@
-/ -- RENDERER --
+// -- RENDERER --
 // js/render.js
 
 // Renders the court, net, Cranked-to-11 mode and banner, score, ball, rotating arms, players, and countdown.
