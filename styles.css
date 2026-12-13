@@ -1,65 +1,82 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-@layer base {
-  *,
-  *::before,
-  *::after {
-    @apply box-border m-0 p-0 font-['Arial',sans-serif];
-  }
-
-  body {
-    @apply bg-[#1e272e] flex justify-center items-center h-screen overflow-hidden;
-  }
-
-  canvas {
-    @apply w-full h-full block bg-[#87CEEB];
-  }
-
-  h1 {
-    @apply text-white text-[clamp(24px,5vw,50px)];
-  }
-
-  h2 {
-    @apply text-[#ff0] text-[clamp(28px,6vw,60px)];
-  }
-
-  label {
-    @apply text-white text-[clamp(14px,2vw,20px)];
-  }
-
-  input,
-  select,
-  button {
-    @apply text-[clamp(14px,2vw,20px)] py-1.5 px-3.5 border-2 border-[#222] bg-white;
-  }
-
-  input {
-    @apply w-[90px] text-center;
-  }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
 }
 
-@layer components {
-  #wrap {
-    @apply relative w-[min(100vw,calc(100vh*1.25))] aspect-[1000/800];
-  }
-
-  .ui {
-    @apply absolute inset-0 flex flex-col items-center justify-center gap-3;
-  }
-
-  #startBtn {
-    @apply bg-[#27ae60] text-white font-bold cursor-pointer;
-  }
-
-  #menuBtn {
-    @apply cursor-pointer;
-  }
+body {
+  background: #1e272e;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
 }
 
-@layer utilities {
-  .hide {
-    @apply hidden;
-  }
+#wrap {
+  position: relative;
+  width: min(100vw, calc(100vh * 1.25));
+  aspect-ratio: 1000 / 800;
+}
+
+canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: #87ceeb;
+}
+
+.ui {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.hide {
+  display: none;
+}
+
+h1 {
+  color: #fff;
+  font-size: clamp(24px, 5vw, 50px);
+}
+
+h2 {
+  color: #ff0;
+  font-size: clamp(28px, 6vw, 60px);
+}
+
+label {
+  color: #fff;
+  font-size: clamp(14px, 2vw, 20px);
+}
+
+input,
+select,
+button {
+  font-size: clamp(14px, 2vw, 20px);
+  padding: 6px 14px;
+  border: 2px solid #222;
+  background: #fff;
+}
+
+input {
+  width: 90px;
+  text-align: center;
+}
+
+#startBtn {
+  background: #27ae60;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#menuBtn {
+  cursor: pointer;
 }
